@@ -1,26 +1,235 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------
+   Shree Karni Cargo — design tokens
+   ------------------------------------------------------------------ */
+@theme {
+  /* Brand colours */
+  --color-navy: #082b50;
+  --color-navy-900: #061f3a;
+  --color-navy-800: #0b3563;
+  --color-navy-700: #14467b;
+  --color-orange: #ff6900;
+  --color-orange-600: #e85f00;
+  --color-orange-50: #fff3ea;
+  --color-mint: #e8f3ed;
+  --color-mint-600: #cfe6d9;
+  --color-surface: #f7f9fc;
+  --color-ink: #17212b;
+  --color-muted: #718096;
+  --color-line: #e5eaf0;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Typography */
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Radii — deliberately restrained */
+  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(8 43 80 / 0.04), 0 8px 24px -12px rgb(8 43 80 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(8 43 80 / 0.05), 0 22px 40px -18px rgb(8 43 80 / 0.28);
+
+  --animate-dash: dash 1.6s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 44s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee-reverse {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-orange);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Long-form article typography (blog + service details) */
+  .prose-skc {
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+  .prose-skc > * + * {
+    margin-top: 1.25rem;
+  }
+  .prose-skc h2 {
+    font-size: 1.625rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-top: 2.75rem;
+  }
+  .prose-skc h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 2rem;
+  }
+  .prose-skc ul {
+    list-style: none;
+    padding: 0;
+  }
+  .prose-skc ul li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .prose-skc ul li + li {
+    margin-top: 0.6rem;
+  }
+  .prose-skc ul li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.72em;
+    width: 0.65rem;
+    height: 2px;
+    background: var(--color-orange);
+  }
+  .prose-skc blockquote {
+    border-left: 3px solid var(--color-orange);
+    background: var(--color-surface);
+    padding: 1.25rem 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-navy);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  }
+}
+
+@layer utilities {
+  /* Faint blueprint grid used behind hero areas */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(8 43 80 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(8 43 80 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  /* Outlined display text */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+  }
+  .text-outline-navy {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(8 43 80 / 0.12);
+  }
+  .text-outline-white {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.14);
+  }
+  /* Diagonal hatch used on dark bands */
+  .bg-hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.035) 0 1px,
+      transparent 1px 22px
+    );
+  }
+  /* Pause marquees on hover / for reduced motion */
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+  /* Ticket perforation: a row of punched holes */
+  .perforation {
+    background-image: radial-gradient(circle at 50% 50%, var(--color-surface) 0 5px, transparent 5.5px);
+    background-size: 18px 12px;
+    background-repeat: repeat-x;
+    background-position: center;
+    height: 12px;
+  }
+  /* Road-marking dashes, echoing the logo's highway */
+  .road-dashes {
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-orange) 0 18px,
+      transparent 18px 30px
+    );
+    height: 3px;
+  }
 }
